@@ -13,6 +13,7 @@ z = 10 # Agent neighbours
 
 # Misc
 B = 1/T # Reciprocal noise used for calculation
+z = z % (N-1) # Makes sure theres no double counting
 
 def initialize(): # Initializes the list of agent spins
 	return [1 if random.random() > 0.5 else -1 for _ in range(N)]
@@ -20,8 +21,11 @@ def initialize(): # Initializes the list of agent spins
 
 def local_field(agents, n): # Local field effects on probability of up spin
 	sum = 0.0
-	for i in range(1, z + 1):
-			sum += J*agents[(n + 1*i) % N] + J*agents[(n - 1*i) % N]
+	half_z = z//2
+	for i in range(1, half_z + 1):
+			sum += J*agents[(n + i) % N] + J*agents[(n - i) % N]
+	if (z % 2) = 1:
+		sum += J*agents[(n + half_z + 1) % N]
 	return sum + H
 
 def adopt_prob(H_i_eff): # Computes probability of up spin via softmax
