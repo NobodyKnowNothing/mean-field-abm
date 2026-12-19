@@ -24,7 +24,7 @@ def local_field(agents, n): # Local field effects on probability of up spin
 	half_z = z//2
 	for i in range(1, half_z + 1):
 			sum += J*agents[(n + i) % N] + J*agents[(n - i) % N]
-	if (z % 2) = 1:
+	if (z % 2) == 1:
 		sum += J*agents[(n + half_z + 1) % N]
 	return sum + H
 
